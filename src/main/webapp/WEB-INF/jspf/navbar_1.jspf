@@ -1,0 +1,54 @@
+<%@ page pageEncoding="UTF-8" %>
+<style>
+    .navbar-gmail {
+        background-color: #ffffff;
+        border-bottom: 1px solid #e0e0e0;
+        padding: 0.5rem 1rem;
+    }
+    .btn-pill {
+        border-radius: 24px !important;
+        padding: 6px 16px;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+    .btn-lang {
+        color: #5f6368;
+        border: 1px solid #dee2e6;
+        background: transparent;
+    }
+    .btn-lang:hover {
+        background-color: #f1f3f4;
+        color: #202124;
+    }
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-gmail sticky-top mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="index.jsp" style="color: #202124;">
+            <i class="bi bi-envelope-fill text-danger me-2" style="font-size: 1.5rem;"></i>
+            <span><fmt:message key="app.title" /></span>
+        </a>
+        
+        <div class="d-flex align-items-center">
+            <div class="me-3">
+                <a href="?lang=ca" class="btn btn-pill btn-sm btn-lang me-1">CA</a>
+                <a href="?lang=es" class="btn btn-pill btn-sm btn-lang">ES</a>
+            </div>
+
+            <c:if test="${empty sessionScope.userLogat}">
+                <a href="Login.jsp" class="btn btn-pill btn-outline-primary me-2">
+                    <fmt:message key="nav.login" />
+                </a>
+                <a href="Register.jsp" class="btn btn-pill btn-primary">
+                    <fmt:message key="nav.register" />
+                </a>
+            </c:if>
+            
+            <c:if test="${not empty sessionScope.userLogat}">
+                <a href="LogoutServlet" class="btn btn-pill btn-outline-danger">
+                    <i class="bi bi-box-arrow-right"></i> Sortir
+                </a>
+            </c:if>
+        </div>
+    </div>
+</nav>

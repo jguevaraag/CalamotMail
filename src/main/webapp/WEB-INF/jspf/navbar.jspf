@@ -1,0 +1,60 @@
+<%@ page pageEncoding="UTF-8" %>
+<style>
+    .navbar-internal {
+        background-color: #f6f8fc; /* Gris azulado muy claro de Gmail */
+        border-bottom: 1px solid #e0e0e0;
+    }
+    .user-badge {
+        background-color: #e3e3e3;
+        color: #444746;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+    .nav-link-google {
+        color: #444746;
+        font-weight: 500;
+        margin-right: 10px;
+        transition: all 0.2s;
+    }
+    .nav-link-google:hover {
+        background-color: #eaebef;
+        border-radius: 8px;
+    }
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-internal mb-4 shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" style="color: #202124;">
+            <i class="bi bi-envelope-paper-fill text-danger"></i> <fmt:message key="app.title" />
+        </a>
+        
+        <div class="d-flex align-items-center">
+            <a href="?lang=ca" class="btn btn-sm btn-pill btn-lang me-2">CA</a>
+            <a href="?lang=es" class="btn btn-sm btn-pill btn-lang me-3">ES</a>
+
+            <% 
+                com.mycompany.exemple.model.User navUser = (com.mycompany.exemple.model.User) session.getAttribute("userLogat");
+                if (navUser == null) { 
+            %>
+                <a href="Login.jsp" class="btn btn-pill btn-primary btn-sm"><fmt:message key="nav.login" /></a>
+                <a href="Register.jsp" class="btn btn-pill btn-outline-primary btn-sm ms-2"><fmt:message key="nav.register" /></a>
+            
+            <% } else { %>
+                <span class="user-badge me-3">
+                    <i class="bi bi-person-circle me-1"></i> <%= navUser.getNom() %>
+                </span>
+                
+                <a href="home.jsp" class="btn btn-pill btn-light me-2 border">
+                    <i class="bi bi-house-door"></i> Inici
+                </a>
+                <a href="perfil.jsp" class="btn btn-pill btn-light me-2 border">
+                    <i class="bi bi-gear"></i> Perfil
+                </a>
+                <a href="Logout" class="btn btn-pill btn-danger shadow-sm">
+                    <i class="bi bi-power"></i>
+                </a>
+            <% } %>
+        </div>
+    </div>
+</nav>
